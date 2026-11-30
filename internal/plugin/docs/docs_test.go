@@ -2,9 +2,81 @@ package docs
 
 import (
 	"testing"
+	"time"
 
+	temporalv1 "github.com/cludden/protoc-gen-go-temporal/gen/temporal/v1"
 	"github.com/stretchr/testify/require"
+	"google.golang.org/protobuf/compiler/protogen"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/descriptorpb"
+	"google.golang.org/protobuf/types/known/durationpb"
+	"google.golang.org/protobuf/types/pluginpb"
 )
+
+func TestParseActivityTimeouts(t *testing.T) {
+	const (
+		heartbeatTimeout       = 30 * time.Second
+		scheduleToCloseTimeout = 2 * time.Minute
+	)
+
+	for _, tt := range []struct {
+		name            string
+		heartbeat       time.Duration
+		scheduleToClose time.Duration
+	}{
+		{name: "heartbeat only", heartbeat: heartbeatTimeout},
+		{name: "schedule to close only", scheduleToClose: scheduleToCloseTimeout},
+		{name: "both", heartbeat: heartbeatTimeout, scheduleToClose: scheduleToCloseTimeout},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			activityOptions := &temporalv1.ActivityOptions{}
+			if tt.heartbeat != 0 {
+				activityOptions.HeartbeatTimeout = durationpb.New(tt.heartbeat)
+			}
+			if tt.scheduleToClose != 0 {
+				activityOptions.ScheduleToCloseTimeout = durationpb.New(tt.scheduleToClose)
+			}
+			methodOptions := &descriptorpb.MethodOptions{}
+			proto.SetExtension(methodOptions, temporalv1.E_Activity, activityOptions)
+
+			file := &descriptorpb.FileDescriptorProto{
+				Name:    proto.String("activity.proto"),
+				Package: proto.String("test.v1"),
+				Syntax:  proto.String("proto3"),
+				Options: &descriptorpb.FileOptions{GoPackage: proto.String("example.com/test/v1")},
+				MessageType: []*descriptorpb.DescriptorProto{
+					{Name: proto.String("RunRequest")},
+					{Name: proto.String("RunResponse")},
+				},
+				Service: []*descriptorpb.ServiceDescriptorProto{
+					{
+						Name: proto.String("Test"),
+						Method: []*descriptorpb.MethodDescriptorProto{
+							{
+								Name:       proto.String("Run"),
+								InputType:  proto.String(".test.v1.RunRequest"),
+								OutputType: proto.String(".test.v1.RunResponse"),
+								Options:    methodOptions,
+							},
+						},
+					},
+				},
+			}
+			plugin, err := (protogen.Options{}).New(&pluginpb.CodeGeneratorRequest{
+				FileToGenerate: []string{file.GetName()},
+				ProtoFile:      []*descriptorpb.FileDescriptorProto{file},
+			})
+			require.NoError(t, err)
+
+			data, err := Parse(plugin)
+			require.NoError(t, err)
+			activity := data.Activities["test.v1.Test.Run"]
+			require.Equal(t, tt.heartbeat, activity.HeartbeatTimeout)
+			require.Equal(t, tt.scheduleToClose, activity.ScheduleToCloseTimeout)
+			require.True(t, activity.HasNonDefaultOptions)
+		})
+	}
+}
 
 func TestNormalizeOrdering(t *testing.T) {
 	data := &Data{

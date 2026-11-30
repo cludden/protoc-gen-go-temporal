@@ -1,0 +1,6 @@
+kind: Fixed
+body: Fix activity schedule to close documentation
+time: 2026-11-30T14:56:41.199624-07:00
+custom:
+    Author: cludden
+    PullRequest: "161"
