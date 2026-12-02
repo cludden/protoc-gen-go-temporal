@@ -19,7 +19,7 @@
 
 <pre>
 Service defines the Temporal activities for SSH operations.
-</pre>   
+</pre>
 
 <a name="test-issue_135-v1-foobar-activities"></a>
 ### Activities
@@ -38,7 +38,7 @@ CheckStatus checks if the SSH connection to a host is reachable.
 
 **Output:** [test.issue_135.v1.DoResponse](#test-issue_135-v1-doresponse)
 
-   
+
 
 <a name="test-issue_135-v1-messages"></a>
 ## Messages
