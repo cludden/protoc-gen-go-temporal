@@ -20,6 +20,13 @@
 <a name="issue_150-v1-issue150service"></a>
 ## issue_150.v1.Issue150Service
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>issue-150-v1</td></tr>
+</table>
+
 <a name="issue_150-v1-issue150service-workflows"></a>
 ### Workflows
 
@@ -40,7 +47,10 @@
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
-</table>    
+<tr><td>priority.priority_key</td><td>2</td></tr>
+<tr><td>priority.fairness_key</td><td>default</td></tr>
+<tr><td>priority.fairness_weight</td><td>1</td></tr>
+</table>
 
 <a name="issue_150-v1-issue150service-activities"></a>
 ### Activities
@@ -57,7 +67,14 @@
 
 **Output:** [issue_150.v1.Output](#issue_150-v1-output)
 
- 
+
+
+**Defaults:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>priority.priority_key</td><td>4</td></tr>
+</table>
 
 ---
 <a name="issue_150-v1-issue150service-unsetpriority-activity"></a>
@@ -71,7 +88,7 @@
 
 **Output:** [issue_150.v1.Output](#issue_150-v1-output)
 
-   
+
 
 <a name="issue_150-v1-messages"></a>
 ## Messages

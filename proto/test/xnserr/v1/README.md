@@ -22,6 +22,13 @@
 <a name="test-xnserr-v1-client"></a>
 ## test.xnserr.v1.Client
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>xnserr-client-v1</td></tr>
+</table>
+
 <a name="test-xnserr-v1-client-workflows"></a>
 ### Workflows
 
@@ -69,10 +76,17 @@ go_name: StartWorkflowOptions</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
-</table>     
+</table>
 
 <a name="test-xnserr-v1-server"></a>
 ## test.xnserr.v1.Server
+
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>xnserr-server-v1</td></tr>
+</table>
 
 <a name="test-xnserr-v1-server-workflows"></a>
 ### Workflows
@@ -112,7 +126,7 @@ go_name: Sleep</pre></td>
 <tr><td>parent_close_policy</td><td><pre><code>PARENT_CLOSE_POLICY_REQUEST_CANCEL</code></pre></td></tr>
 <tr><td>xns.heartbeat_interval</td><td>10 seconds</td></tr>
 <tr><td>xns.heartbeat_timeout</td><td>30 seconds</td></tr>
-</table>     
+</table>
 
 <a name="test-xnserr-v1-messages"></a>
 ## Messages

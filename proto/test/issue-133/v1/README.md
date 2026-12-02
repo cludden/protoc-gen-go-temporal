@@ -15,7 +15,14 @@
 ## Services
 
 <a name="issue_133-v1-createuserworkflowservice"></a>
-## issue_133.v1.CreateUserWorkflowService   
+## issue_133.v1.CreateUserWorkflowService
+
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>default</td></tr>
+</table>
 
 <a name="issue_133-v1-createuserworkflowservice-activities"></a>
 ### Activities
@@ -66,7 +73,7 @@ go_name: Success</pre></td>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>retry_policy.max_attempts</td><td>3</td></tr>
 <tr><td>start_to_close_timeout</td><td>30 seconds</td></tr>
-</table>   
+</table>
 
 <a name="issue_133-v1-messages"></a>
 ## Messages

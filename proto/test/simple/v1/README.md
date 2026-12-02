@@ -196,7 +196,7 @@ Deprecated: a custom workflow deprecation message.
 <table>
 <tr><th>Update</th></tr>
 <tr><td><a href="#mycompany-simple-deprecated-somedeprecatedupdate2-update">mycompany.simple.Deprecated.SomeDeprecatedUpdate2</a></td></tr>
-</table>  
+</table>
 
 <a name="mycompany-simple-deprecated-queries"></a>
 ### Queries
@@ -233,7 +233,7 @@ Deprecated: a custom query deprecation message.
 
 **Output:** [mycompany.simple.SomeDeprecatedMessage](#mycompany-simple-somedeprecatedmessage)
 
-  
+
 
 <a name="mycompany-simple-deprecated-signals"></a>
 ### Signals
@@ -262,7 +262,7 @@ Deprecated: a custom signal deprecation message.
 
 **Input:** [mycompany.simple.SomeDeprecatedMessage](#mycompany-simple-somedeprecatedmessage)
 
-  
+
 
 <a name="mycompany-simple-deprecated-updates"></a>
 ### Updates
@@ -325,7 +325,7 @@ SomeDeprecatedActivity1 does something
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>5 seconds</td></tr>
-</table> 
+</table>
 
 ---
 <a name="mycompany-simple-deprecated-somedeprecatedactivity2-activity"></a>
@@ -350,10 +350,17 @@ Deprecated: a custom activity deprecation message.
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>5 seconds</td></tr>
-</table>   
+</table>
 
 <a name="mycompany-simple-ignored"></a>
 ## mycompany.simple.Ignored
+
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>cli.ignore</td><td>true</td></tr>
+</table>
 
 <a name="mycompany-simple-ignored-workflows"></a>
 ### Workflows
@@ -385,10 +392,10 @@ go_name: Blah</pre></td>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id</td><td><pre><code>what/${!ksuid()}</code></pre></td></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
-</table>     
+</table>
 
 <a name="mycompany-simple-onlyactivities"></a>
-## mycompany.simple.OnlyActivities   
+## mycompany.simple.OnlyActivities
 
 <a name="mycompany-simple-onlyactivities-activities"></a>
 ### Activities
@@ -412,10 +419,18 @@ go_name: Blah</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>5 seconds</td></tr>
-</table>   
+</table>
 
 <a name="mycompany-simple-other"></a>
 ## mycompany.simple.Other
+
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>other-task-queue</td></tr>
+<tr><td>patches</td><td><code>PV_64</code>, <code>PVM_MARKER</code></td></tr>
+</table>
 
 <a name="mycompany-simple-other-workflows"></a>
 ### Workflows
@@ -653,7 +668,7 @@ go_name: NextCursor</pre></td>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id</td><td><pre><code>other-workflow-2/${!uuid_v4()}</code></pre></td></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
-</table>  
+</table>
 
 <a name="mycompany-simple-other-queries"></a>
 ### Queries
@@ -679,7 +694,7 @@ go_name: NextCursor</pre></td>
 json_name: filter
 go_name: Filter</pre></td>
 </tr>
-</table>  
+</table>
 
 <a name="mycompany-simple-other-signals"></a>
 ### Signals
@@ -705,7 +720,14 @@ go_name: Filter</pre></td>
 json_name: type
 go_name: Type</pre></td>
 </tr>
-</table>  
+</table>
+
+**Defaults:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>command.ignore (deprecated)</td><td>true</td></tr>
+</table>
 
 <a name="mycompany-simple-other-updates"></a>
 ### Updates
@@ -736,6 +758,13 @@ go_name: Mode</pre></td>
 **Output:** [mycompany.simple.OtherUpdateResponse](#mycompany-simple-otherupdateresponse)
 
 
+
+**Defaults:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>id</td><td><pre><code>other-update/${!uuid_v4()}</code></pre></td></tr>
+</table>
 
 <a name="mycompany-simple-other-activities"></a>
 ### Activities
@@ -916,10 +945,20 @@ go_name: SomeVal</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>30 seconds</td></tr>
-</table>   
+</table>
 
 <a name="mycompany-simple-simple"></a>
 ## mycompany.simple.Simple
+
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>my-task-queue</td></tr>
+<tr><td>cli.name</td><td>simple</td></tr>
+<tr><td>cli.usage</td><td><pre><code>Simple operations</code></pre></td></tr>
+<tr><td>cli.aliases</td><td>s</td></tr>
+</table>
 
 <a name="mycompany-simple-simple-workflows"></a>
 ### Workflows
@@ -1004,6 +1043,7 @@ go_name: RequestVal</pre></td>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_ALLOW_DUPLICATE</code></pre></td></tr>
 <tr><td>retry_policy.max_attempts</td><td>2</td></tr>
 <tr><td>task_queue</td><td><pre><code>my-task-queue-2</code></pre></td></tr>
+<tr><td>patches</td><td><code>PV_64</code>, <code>PVM_DISABLED</code></td></tr>
 </table>
 
 **Signals:**
@@ -1129,6 +1169,7 @@ go_name: ResponseVal</pre></td>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id</td><td><pre><code>some-workflow-1/${! id }/${! uuid_v4() }</code></pre></td></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
+<tr><td>aliases</td><td>mycompany.SomeWorkflow1</td></tr>
 </table>
 
 **Queries:**
@@ -1152,7 +1193,16 @@ go_name: ResponseVal</pre></td>
 <table>
 <tr><th>Update</th></tr>
 <tr><td><a href="#mycompany-simple-simple-someupdate1-update">mycompany.simple.Simple.SomeUpdate1</a></td></tr>
+<tr><td colspan="1"><table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>validate</td><td>false</td></tr>
+</table></td></tr>
 <tr><td><a href="#mycompany-simple-simple-someupdate2-update">mycompany.simple.Simple.SomeUpdate2</a></td></tr>
+<tr><td colspan="1"><table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>start</td><td>true</td></tr>
+<tr><td>validate</td><td>true</td></tr>
+</table></td></tr>
 </table>
 
 ---
@@ -1169,6 +1219,7 @@ SomeWorkflow2 does some workflow thing.
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id</td><td><pre><code>some-workflow-2/${! uuid_v4() }</code></pre></td></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
+<tr><td>patches</td><td><code>PV_64</code>, <code>PVM_REMOVED</code></td></tr>
 </table>
 
 **Signals:**
@@ -1183,7 +1234,11 @@ SomeWorkflow2 does some workflow thing.
 <table>
 <tr><th>Update</th></tr>
 <tr><td><a href="#mycompany-simple-simple-someupdate1-update">mycompany.simple.Simple.SomeUpdate1</a></td></tr>
-</table>  
+<tr><td colspan="1"><table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>start</td><td>true</td></tr>
+</table></td></tr>
+</table>
 
 <a name="mycompany-simple-simple-queries"></a>
 ### Queries
@@ -1253,7 +1308,7 @@ go_name: RequestVal</pre></td>
 json_name: responseVal
 go_name: ResponseVal</pre></td>
 </tr>
-</table>  
+</table>
 
 <a name="mycompany-simple-simple-signals"></a>
 ### Signals
@@ -1314,7 +1369,7 @@ SomeSignal3 is a signal.
 json_name: requestVal
 go_name: RequestVal</pre></td>
 </tr>
-</table>  
+</table>
 
 <a name="mycompany-simple-simple-updates"></a>
 ### Updates
@@ -1365,8 +1420,9 @@ go_name: ResponseVal</pre></td>
 
 <table>
 <tr><th>Name</th><th>Value</th></tr>
+<tr><td>id</td><td><pre><code>some-update/${! requestVal.not_empty().catch(&#34;default&#34;).slug() }</code></pre></td></tr>
 <tr><td>validate</td><td>true</td></tr>
-<tr><td>wait_policy</td><td><pre>WAIT_POLICY_COMPLETED</pre></td></tr>
+<tr><td>wait_for_stage</td><td><code>WAIT_POLICY_COMPLETED</code></td></tr>
 </table>
 
 ---
@@ -1409,6 +1465,13 @@ go_name: ResponseVal</pre></td>
 </tr>
 </table>
 
+**Defaults:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>id</td><td><pre><code>some-update-2/${! requestVal.not_empty().catch(&#34;default&#34;).slug() }</code></pre></td></tr>
+</table>
+
 <a name="mycompany-simple-simple-activities"></a>
 ### Activities
 
@@ -1444,7 +1507,7 @@ go_name: RequestVal</pre></td>
 <tr><td>retry_policy.max_interval</td><td>30 seconds</td></tr>
 <tr><td>start_to_close_timeout</td><td>10 seconds</td></tr>
 <tr><td>wait_for_cancellation</td><td>true</td></tr>
-</table> 
+</table>
 
 ---
 <a name="mycompany-simple-simple-someactivity3-activity"></a>
@@ -1495,7 +1558,7 @@ go_name: ResponseVal</pre></td>
 <tr><td>retry_policy.max_attempts</td><td>5</td></tr>
 <tr><td>start_to_close_timeout</td><td>10 seconds</td></tr>
 <tr><td>task_queue</td><td>some-other-task-queue</td></tr>
-</table> 
+</table>
 
 ---
 <a name="mycompany-simple-simple-someactivity4-activity"></a>
@@ -1516,7 +1579,7 @@ SomeActivity4 does some activity thing.
 <tr><td>start_to_close_timeout</td><td>1 minute</td></tr>
 <tr><td>wait_for_cancellation</td><td>true</td></tr>
 <tr><td>task_queue</td><td>some-other-task-queue</td></tr>
-</table> 
+</table>
 
 ---
 <a name="mycompany-simple-simple-somesignal1-activity"></a>
@@ -1531,7 +1594,7 @@ SomeSignal1 is a signal.
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>10 seconds</td></tr>
-</table> 
+</table>
 
 ---
 <a name="mycompany-simple-simple-somesignal2-activity"></a>
@@ -1563,7 +1626,7 @@ go_name: RequestVal</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>10 seconds</td></tr>
-</table> 
+</table>
 
 ---
 <a name="mycompany-simple-simple-somesignal3-activity"></a>
@@ -1612,7 +1675,7 @@ go_name: ResponseVal</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>10 seconds</td></tr>
-</table> 
+</table>
 
 ---
 <a name="mycompany-simple-simple-someupdate1-activity"></a>
@@ -1663,7 +1726,7 @@ go_name: ResponseVal</pre></td>
 <tr><td>retry_policy.max_attempts</td><td>3</td></tr>
 <tr><td>retry_policy.non_retryable_error_types</td><td>something</td></tr>
 <tr><td>start_to_close_timeout</td><td>10 seconds</td></tr>
-</table> 
+</table>
 
 ---
 <a name="mycompany-simple-someactivity1-activity"></a>
@@ -1671,7 +1734,7 @@ go_name: ResponseVal</pre></td>
 
 <pre>
 SomeActivity1 does some activity thing.
-</pre>   
+</pre>
 
 <a name="mycompany-simple-messages"></a>
 ## Messages

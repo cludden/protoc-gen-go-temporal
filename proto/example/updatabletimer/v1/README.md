@@ -22,6 +22,13 @@
 <a name="example-updatabletimer-v1-example"></a>
 ## example.updatabletimer.v1.Example
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>updatable-timer</td></tr>
+</table>
+
 <a name="example-updatabletimer-v1-example-workflows"></a>
 ### Workflows
 
@@ -76,7 +83,7 @@ go_name: Name</pre></td>
 <table>
 <tr><th>Signal</th><th>Start</th></tr>
 <tr><td><a href="#example-updatabletimer-v1-example-updatewakeuptime-signal">example.updatabletimer.v1.Example.UpdateWakeUpTime</a></td><td>false</td></tr>
-</table>  
+</table>
 
 <a name="example-updatabletimer-v1-example-queries"></a>
 ### Queries
@@ -104,7 +111,7 @@ GetWakeUpTime retrieves the current timer expiration timestamp
 json_name: wakeUpTime
 go_name: WakeUpTime</pre></td>
 </tr>
-</table>  
+</table>
 
 <a name="example-updatabletimer-v1-example-signals"></a>
 ### Signals
@@ -132,7 +139,7 @@ UpdateWakeUpTime updates the timer expiration timestamp
 json_name: wakeUpTime
 go_name: WakeUpTime</pre></td>
 </tr>
-</table>   
+</table>
 
 <a name="example-updatabletimer-v1-messages"></a>
 ## Messages

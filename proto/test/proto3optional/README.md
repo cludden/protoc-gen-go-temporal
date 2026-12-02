@@ -19,6 +19,13 @@
 <a name="test-proto3optional-fooservice"></a>
 ## test.proto3optional.FooService
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>foo-queue</td></tr>
+</table>
+
 <a name="test-proto3optional-fooservice-workflows"></a>
 ### Workflows
 
@@ -149,7 +156,7 @@ go_name: Bar</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
-</table>    
+</table>
 
 <a name="test-proto3optional-fooservice-activities"></a>
 ### Activities
@@ -283,7 +290,7 @@ go_name: Bar</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>2 seconds</td></tr>
-</table>   
+</table>
 
 <a name="test-proto3optional-messages"></a>
 ## Messages

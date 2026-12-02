@@ -27,6 +27,13 @@
 <a name="example-mutex-v1-example"></a>
 ## example.mutex.v1.Example
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>mutex</td></tr>
+</table>
+
 <a name="example-mutex-v1-example-workflows"></a>
 ### Workflows
 
@@ -112,15 +119,20 @@ go_name: ResourceId</pre></td>
 
 <table>
 <tr><th>Signal</th><th>Start</th></tr>
-<tr><td><a href="#example-mutex-v1-example-releaselock-signal">example.mutex.v1.Example.ReleaseLock</a></td><td>false</td></tr>
+<tr><td><a href="#mutex-v1-releaselock-signal">example.mutex.v1.Example.ReleaseLock</a></td><td>false</td></tr>
 </table>
 
 **Updates:**
 
 <table>
 <tr><th>Update</th></tr>
-<tr><td><a href="#example-mutex-v1-example-acquirelock-update">example.mutex.v1.Example.AcquireLock</a></td></tr>
-</table>   
+<tr><td><a href="#mutex-v1-acquirelock-update">example.mutex.v1.Example.AcquireLock</a></td></tr>
+<tr><td colspan="1"><table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>start</td><td>true</td></tr>
+<tr><td>workflow_id_conflict_policy</td><td><code>WORKFLOW_ID_CONFLICT_POLICY_USE_EXISTING</code></td></tr>
+</table></td></tr>
+</table>
 
 <a name="example-mutex-v1-example-signals"></a>
 ### Signals
@@ -148,7 +160,7 @@ ReleaseLock releases a lock on a resource identified by `lease_id`.
 json_name: leaseId
 go_name: LeaseId</pre></td>
 </tr>
-</table>  
+</table>
 
 <a name="example-mutex-v1-example-updates"></a>
 ### Updates
@@ -231,7 +243,7 @@ go_name: ResourceId</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>10 seconds</td></tr>
-</table>   
+</table>
 
 <a name="example-mutex-v1-messages"></a>
 ## Messages

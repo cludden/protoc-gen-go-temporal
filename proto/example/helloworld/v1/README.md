@@ -20,6 +20,13 @@
 <a name="example-helloworld-v1-example"></a>
 ## example.helloworld.v1.Example
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>hello-world</td></tr>
+</table>
+
 <a name="example-helloworld-v1-example-workflows"></a>
 ### Workflows
 
@@ -69,7 +76,7 @@ go_name: Result</pre></td>
 
 <table>
 <tr><th>Name</th><th>Value</th></tr>
-<tr><td>id</td><td><pre><code>hello/${! name.or("World") }</code></pre></td></tr>
+<tr><td>id</td><td><pre><code>hello/${! name.or(&#34;World&#34;) }</code></pre></td></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
 </table>
 
@@ -78,7 +85,7 @@ go_name: Result</pre></td>
 <table>
 <tr><th>Signal</th><th>Start</th></tr>
 <tr><td><a href="#example-helloworld-v1-example-goodbye-signal">example.helloworld.v1.Example.Goodbye</a></td><td>false</td></tr>
-</table>   
+</table>
 
 <a name="example-helloworld-v1-example-signals"></a>
 ### Signals
@@ -106,7 +113,7 @@ Goodbye signals a running workflow to exit
 json_name: message
 go_name: Message</pre></td>
 </tr>
-</table>   
+</table>
 
 <a name="example-helloworld-v1-messages"></a>
 ## Messages

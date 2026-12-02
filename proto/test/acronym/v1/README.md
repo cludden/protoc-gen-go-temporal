@@ -31,6 +31,13 @@
 <a name="test-acronym-v1-aws"></a>
 ## test.acronym.v1.AWS
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>aws-task-queue</td></tr>
+</table>
+
 <a name="test-acronym-v1-aws-workflows"></a>
 ### Workflows
 
@@ -138,6 +145,7 @@ go_name: Urn</pre></td>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id</td><td><pre><code>manage-aws-resource/${! urn }/${! uuid_v4() }</code></pre></td></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
+<tr><td>cli.ignore</td><td>true</td></tr>
 </table>
 
 ---
@@ -250,7 +258,10 @@ go_name: Urn</pre></td>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id</td><td><pre><code>something-v2-foo-bar/${! urn }/${! uuid_v4() }</code></pre></td></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
-</table>    
+<tr><td>cli.name</td><td>something-foo-bar</td></tr>
+<tr><td>cli.usage</td><td><pre><code>do something with foo bar</code></pre></td></tr>
+<tr><td>cli.aliases</td><td>sfb, sfbv2</td></tr>
+</table>
 
 <a name="test-acronym-v1-aws-activities"></a>
 ### Activities
@@ -308,7 +319,7 @@ go_name: Urn</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>1 minute</td></tr>
-</table> 
+</table>
 
 ---
 <a name="test-acronym-v1-aws-manageawsresourceurn-activity"></a>
@@ -357,7 +368,7 @@ go_name: Urn</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>1 minute</td></tr>
-</table>   
+</table>
 
 <a name="test-acronym-v1-messages"></a>
 ## Messages

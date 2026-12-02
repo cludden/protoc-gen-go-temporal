@@ -42,6 +42,13 @@
 <a name="test-opaque-hybrid"></a>
 ## test.opaque.Hybrid
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>opaque-hybrid</td></tr>
+</table>
+
 <a name="test-opaque-hybrid-workflows"></a>
 ### Workflows
 
@@ -707,7 +714,7 @@ go_name: Statuses</pre></td>
 <table>
 <tr><th>Signal</th><th>Start</th></tr>
 <tr><td><a href="#test-opaque-hybrid-signalhybrid-signal">test.opaque.Hybrid.SignalHybrid</a></td><td>true</td></tr>
-</table>   
+</table>
 
 <a name="test-opaque-hybrid-signals"></a>
 ### Signals
@@ -1039,10 +1046,17 @@ go_name: Status</pre></td>
 json_name: statuses
 go_name: Statuses</pre></td>
 </tr>
-</table>   
+</table>
 
 <a name="test-opaque-opaque"></a>
 ## test.opaque.Opaque
+
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>opaque-opaque</td></tr>
+</table>
 
 <a name="test-opaque-opaque-workflows"></a>
 ### Workflows
@@ -1709,7 +1723,7 @@ go_name: Statuses</pre></td>
 <table>
 <tr><th>Signal</th><th>Start</th></tr>
 <tr><td><a href="#test-opaque-opaque-signalopaque-signal">test.opaque.Opaque.SignalOpaque</a></td><td>true</td></tr>
-</table>   
+</table>
 
 <a name="test-opaque-opaque-signals"></a>
 ### Signals
@@ -2041,10 +2055,17 @@ go_name: Status</pre></td>
 json_name: statuses
 go_name: Statuses</pre></td>
 </tr>
-</table>   
+</table>
 
 <a name="test-opaque-open"></a>
 ## test.opaque.Open
+
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>opaque-open</td></tr>
+</table>
 
 <a name="test-opaque-open-workflows"></a>
 ### Workflows
@@ -2711,7 +2732,7 @@ go_name: Statuses</pre></td>
 <table>
 <tr><th>Signal</th><th>Start</th></tr>
 <tr><td><a href="#test-opaque-open-signalopen-signal">test.opaque.Open.SignalOpen</a></td><td>true</td></tr>
-</table>   
+</table>
 
 <a name="test-opaque-open-signals"></a>
 ### Signals
@@ -3043,10 +3064,17 @@ go_name: Status</pre></td>
 json_name: statuses
 go_name: Statuses</pre></td>
 </tr>
-</table>   
+</table>
 
 <a name="test-opaque-optional"></a>
 ## test.opaque.Optional
+
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>opaque-optional</td></tr>
+</table>
 
 <a name="test-opaque-optional-workflows"></a>
 ### Workflows
@@ -3713,7 +3741,7 @@ go_name: Statuses</pre></td>
 <table>
 <tr><th>Signal</th><th>Start</th></tr>
 <tr><td><a href="#test-opaque-optional-signaloptional-signal">test.opaque.Optional.SignalOptional</a></td><td>true</td></tr>
-</table>   
+</table>
 
 <a name="test-opaque-optional-signals"></a>
 ### Signals
@@ -4045,7 +4073,7 @@ go_name: Status</pre></td>
 json_name: statuses
 go_name: Statuses</pre></td>
 </tr>
-</table>   
+</table>
 
 <a name="test-opaque-messages"></a>
 ## Messages

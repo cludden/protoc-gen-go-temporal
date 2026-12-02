@@ -67,6 +67,7 @@
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id</td><td><pre><code>workflowversioning.v1.Baz/${! uuid_v4()}</code></pre></td></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
+<tr><td>versioning_behavior</td><td><code>VERSIONING_BEHAVIOR_PINNED</code></td></tr>
 </table>
 
 ---
@@ -107,7 +108,8 @@
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id</td><td><pre><code>workflowversioning.v1.Qux/${! uuid_v4()}</code></pre></td></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
-</table>     
+<tr><td>versioning_behavior</td><td><code>VERSIONING_BEHAVIOR_AUTO_UPGRADE</code></td></tr>
+</table>
 
 <a name="test-workerversioning-v1-messages"></a>
 ## Messages

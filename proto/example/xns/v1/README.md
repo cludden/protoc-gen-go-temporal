@@ -35,6 +35,13 @@
 <a name="example-xns-v1-example"></a>
 ## example.xns.v1.Example
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>example-v1</td></tr>
+</table>
+
 <a name="example-xns-v1-example-workflows"></a>
 ### Workflows
 
@@ -113,7 +120,7 @@ go_name: Foo</pre></td>
 <table>
 <tr><th>Update</th></tr>
 <tr><td><a href="#example-xns-v1-example-updatefooprogress-update">example.xns.v1.Example.UpdateFooProgress</a></td></tr>
-</table>  
+</table>
 
 <a name="example-xns-v1-example-queries"></a>
 ### Queries
@@ -147,7 +154,16 @@ go_name: Progress</pre></td>
 json_name: status
 go_name: Status</pre></td>
 </tr>
-</table>  
+</table>
+
+**Defaults:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>xns.heartbeat_interval</td><td>10 seconds</td></tr>
+<tr><td>xns.heartbeat_timeout</td><td>20 seconds</td></tr>
+<tr><td>xns.start_to_close_timeout</td><td>1 minute</td></tr>
+</table>
 
 <a name="example-xns-v1-example-signals"></a>
 ### Signals
@@ -177,7 +193,16 @@ value of current workflow progress<br>
 json_name: progress
 go_name: Progress</pre></td>
 </tr>
-</table>  
+</table>
+
+**Defaults:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>xns.heartbeat_interval</td><td>10 seconds</td></tr>
+<tr><td>xns.heartbeat_timeout</td><td>20 seconds</td></tr>
+<tr><td>xns.start_to_close_timeout</td><td>1 minute</td></tr>
+</table>
 
 <a name="example-xns-v1-example-updates"></a>
 ### Updates
@@ -236,6 +261,10 @@ go_name: Status</pre></td>
 
 <table>
 <tr><th>Name</th><th>Value</th></tr>
+<tr><td>id</td><td><pre><code>update-progress/${! progress.string() }</code></pre></td></tr>
+<tr><td>xns.heartbeat_interval</td><td>10 seconds</td></tr>
+<tr><td>xns.heartbeat_timeout</td><td>20 seconds</td></tr>
+<tr><td>xns.start_to_close_timeout</td><td>1 minute</td></tr>
 </table>
 
 <a name="example-xns-v1-example-activities"></a>
@@ -272,10 +301,17 @@ go_name: Message</pre></td>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>retry_policy.max_attempts</td><td>3</td></tr>
 <tr><td>start_to_close_timeout</td><td>30 seconds</td></tr>
-</table>   
+</table>
 
 <a name="example-xns-v1-xns"></a>
 ## example.xns.v1.Xns
+
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>xns-v1</td></tr>
+</table>
 
 <a name="example-xns-v1-xns-workflows"></a>
 ### Workflows
@@ -326,7 +362,7 @@ go_name: Foo</pre></td>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id</td><td><pre><code>provision-foo/${! name.slug() }</code></pre></td></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
-</table>     
+</table>
 
 <a name="example-xns-v1-messages"></a>
 ## Messages

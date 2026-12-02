@@ -23,6 +23,13 @@
 <a name="test-option-v1-test"></a>
 ## test.option.v1.Test
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>option-v1</td></tr>
+</table>
+
 <a name="test-option-v1-test-workflows"></a>
 ### Workflows
 
@@ -52,7 +59,7 @@ go_name: Name</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>execution_timeout</td><td>10 minutes</td></tr>
-<tr><td>id</td><td><pre><code>workflow-with-input:${! name.or(throw("name is required")) }</code></pre></td></tr>
+<tr><td>id</td><td><pre><code>workflow-with-input:${! name.or(throw(&#34;name is required&#34;)) }</code></pre></td></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_ALLOW_DUPLICATE_FAILED_ONLY</code></pre></td></tr>
 <tr><td>parent_close_policy</td><td><pre><code>PARENT_CLOSE_POLICY_REQUEST_CANCEL</code></pre></td></tr>
 <tr><td>retry_policy.max_attempts</td><td>5</td></tr>
@@ -60,6 +67,9 @@ go_name: Name</pre></td>
 <tr><td>search_attributes</td><td><pre><code>name = name</code></pre></td></tr>
 <tr><td>task_queue</td><td><pre><code>option-v2</code></pre></td></tr>
 <tr><td>task_timeout</td><td>10 seconds</td></tr>
+<tr><td>enable_eager_start</td><td>true</td></tr>
+<tr><td>wait_for_cancellation</td><td>true</td></tr>
+<tr><td>workflow_id_conflict_policy</td><td><code>WORKFLOW_ID_CONFLICT_POLICY_USE_EXISTING</code></td></tr>
 </table>
 
 **Updates:**
@@ -67,7 +77,7 @@ go_name: Name</pre></td>
 <table>
 <tr><th>Update</th></tr>
 <tr><td><a href="#test-option-v1-test-updatewithinput-update">test.option.v1.Test.UpdateWithInput</a></td></tr>
-</table>    
+</table>
 
 <a name="test-option-v1-test-updates"></a>
 ### Updates
@@ -99,7 +109,8 @@ go_name: Name</pre></td>
 
 <table>
 <tr><th>Name</th><th>Value</th></tr>
-<tr><td>wait_policy</td><td><pre>WAIT_POLICY_ADMITTED</pre></td></tr>
+<tr><td>id</td><td><pre><code>update-with-input:${! name.or(throw(&#34;name is required&#34;)) }</code></pre></td></tr>
+<tr><td>wait_for_stage</td><td><code>WAIT_POLICY_COMPLETED</code></td></tr>
 </table>
 
 <a name="test-option-v1-test-activities"></a>
@@ -156,7 +167,7 @@ go_name: Result</pre></td>
 <tr><td>start_to_close_timeout</td><td>1 minute</td></tr>
 <tr><td>wait_for_cancellation</td><td>true</td></tr>
 <tr><td>task_queue</td><td>option-v2</td></tr>
-</table>   
+</table>
 
 <a name="test-option-v1-messages"></a>
 ## Messages

@@ -64,6 +64,117 @@ go_tags: {{ $f.GoTags }}{{- end }}</pre>{{- end }}</td>
 {{- end }}
 {{- end -}}
 
+{{- define "retry-options" }}
+{{- if .Policy }}
+{{- if .Policy.BackoffCoefficient }}
+<tr><td>{{ .Prefix }}retry_policy.backoff_coefficient</td><td>{{ .Policy.BackoffCoefficient }}</td></tr>
+{{- end }}
+{{- if gt .Policy.InitialInterval 0 }}
+<tr><td>{{ .Prefix }}retry_policy.initial_interval</td><td>{{ .Policy.InitialInterval | fmtduration }}</td></tr>
+{{- end }}
+{{- if .Policy.MaxAttempts }}
+<tr><td>{{ .Prefix }}retry_policy.max_attempts</td><td>{{ .Policy.MaxAttempts }}</td></tr>
+{{- end }}
+{{- if gt .Policy.MaxInterval 0 }}
+<tr><td>{{ .Prefix }}retry_policy.max_interval</td><td>{{ .Policy.MaxInterval | fmtduration }}</td></tr>
+{{- end }}
+{{- if gt (len .Policy.NonRetryableErrorTypes) 0 }}
+<tr><td>{{ .Prefix }}retry_policy.non_retryable_error_types</td><td>{{ .Policy.NonRetryableErrorTypes | join "," | html }}</td></tr>
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{- define "xns-options" }}
+{{- if . }}
+{{- if .ExplicitlyEmpty }}
+<tr><td>xns</td><td><code>{}</code></td></tr>
+{{- end }}
+{{- if .HasHeartbeatInterval }}
+<tr><td>xns.heartbeat_interval</td><td>{{ .HeartbeatInterval | fmtduration }}</td></tr>
+{{- end }}
+{{- if .HasHeartbeatTimeout }}
+<tr><td>xns.heartbeat_timeout</td><td>{{ .HeartbeatTimeout | fmtduration }}</td></tr>
+{{- end }}
+{{- if .Name }}
+<tr><td>xns.name</td><td>{{ .Name | html }}</td></tr>
+{{- end }}
+{{- if .ParentClosePolicy }}
+<tr><td>xns.parent_close_policy</td><td><code>{{ .ParentClosePolicy | html }}</code></td></tr>
+{{- end }}
+{{- template "retry-options" (dict "Policy" .RetryPolicy "Prefix" "xns.") }}
+{{- if .HasScheduleToCloseTimeout }}
+<tr><td>xns.schedule_to_close_timeout</td><td>{{ .ScheduleToCloseTimeout | fmtduration }}</td></tr>
+{{- end }}
+{{- if .HasScheduleToStartTimeout }}
+<tr><td>xns.schedule_to_start_timeout</td><td>{{ .ScheduleToStartTimeout | fmtduration }}</td></tr>
+{{- end }}
+{{- if .HasStartToCloseTimeout }}
+<tr><td>xns.start_to_close_timeout</td><td>{{ .StartToCloseTimeout | fmtduration }}</td></tr>
+{{- end }}
+{{- if .TaskQueue }}
+<tr><td>xns.task_queue</td><td>{{ .TaskQueue | html }}</td></tr>
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{- define "priority-options" }}
+{{- with . }}
+{{- if .PriorityKey }}
+<tr><td>priority.priority_key</td><td>{{ .PriorityKey }}</td></tr>
+{{- end }}
+{{- if .FairnessKey }}
+<tr><td>priority.fairness_key</td><td>{{ .FairnessKey | html }}</td></tr>
+{{- end }}
+{{- if .FairnessWeight }}
+<tr><td>priority.fairness_weight</td><td>{{ .FairnessWeight }}</td></tr>
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{- define "option-code" -}}
+<pre><code>{{ . | html | replace " \n" "&#32;\n" | replace "\t\n" "&#9;\n" }}</code></pre>
+{{- end }}
+
+{{- define "cli-options" }}
+{{- with . }}
+{{- if .Ignore }}
+<tr><td>cli.ignore</td><td>{{ .Ignore }}</td></tr>
+{{- end }}
+{{- if .Name }}
+<tr><td>cli.name</td><td>{{ .Name | html }}</td></tr>
+{{- end }}
+{{- if .Usage }}
+<tr><td>cli.usage</td><td>{{ template "option-code" .Usage }}</td></tr>
+{{- end }}
+{{- if .Aliases }}
+<tr><td>cli.aliases</td><td>{{ .Aliases | join ", " | html }}</td></tr>
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{- define "patch-options" }}
+{{- range . }}
+<tr><td>patches</td><td><code>{{ .Version | html }}</code>, <code>{{ .Mode | html }}</code></td></tr>
+{{- end }}
+{{- end }}
+
+{{- define "method-options" }}
+{{- template "cli-options" .CLI }}
+{{- if .CommandIgnore }}
+<tr><td>command.ignore (deprecated)</td><td>{{ .CommandIgnore }}</td></tr>
+{{- end }}
+{{- template "patch-options" .Patches }}
+{{- template "xns-options" .XNS }}
+{{- end }}
+
+{{- define "relationship-link" -}}
+{{- if .Target.Name -}}
+<a href="{{ docslink .Ref .Suffix .CurrentPackage .Data .Target.Name | html }}">{{ .Ref | html }}</a>
+{{- else -}}
+{{ .Ref | html }}
+{{- end -}}
+{{- end }}
+
 {{- define "package" }}
 {{- $data := .Data }}
 {{- $pkgName := .Package }}
@@ -145,6 +256,31 @@ go_tags: {{ $f.GoTags }}{{- end }}</pre>{{- end }}</td>
 </pre>
 {{- end }}
 
+{{- if $svc.HasNonDefaultOptions }}
+
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+{{- if $svc.TaskQueue }}
+<tr><td>task_queue</td><td>{{ $svc.TaskQueue | html }}</td></tr>
+{{- end }}
+{{- if $svc.Namespace }}
+<tr><td>namespace (deprecated)</td><td>{{ $svc.Namespace | html }}</td></tr>
+{{- end }}
+{{- template "patch-options" $svc.Patches }}
+{{- with $svc.Nexus }}
+{{- if .Enabled }}
+<tr><td>nexus.enabled</td><td>{{ .Enabled }}</td></tr>
+{{- end }}
+{{- if .Name }}
+<tr><td>nexus.name</td><td>{{ .Name | html }}</td></tr>
+{{- end }}
+{{- end }}
+{{- template "cli-options" $svc.CLI }}
+</table>
+{{- end }}
+
 {{- if (gt (len $svc.Workflows) 0) }}
 
 <a name="{{ $svc.FullName | slug }}-workflows"></a>
@@ -186,81 +322,53 @@ go_tags: {{ $f.GoTags }}{{- end }}</pre>{{- end }}</td>
 <tr><td>execution_timeout</td><td>{{ $w.ExecutionTimeout | fmtduration }}</td></tr>
 {{- end }}
 {{- if $w.ID }}
-<tr><td>id</td><td><pre><code>{{ $w.ID }}</code></pre></td></tr>
+<tr><td>id</td><td>{{ template "option-code" $w.ID }}</td></tr>
 {{- end }}
 <tr><td>id_reuse_policy</td><td><pre><code>{{ $w.IDReusePolicy }}</code></pre></td></tr>
 {{- if $w.ParentClosePolicy }}
 <tr><td>parent_close_policy</td><td><pre><code>{{ $w.ParentClosePolicy }}</code></pre></td></tr>
 {{- end }}
-{{- if $w.RetryPolicy }}
-{{- if $w.RetryPolicy.BackoffCoefficient }}
-<tr><td>retry_policy.backoff_coefficient</td><td>{{ $w.RetryPolicy.BackoffCoefficient }}</td></tr>
-{{- end }}
-{{- if gt $w.RetryPolicy.InitialInterval 0 }}
-<tr><td>retry_policy.initial_interval</td><td>{{ $w.RetryPolicy.InitialInterval | fmtduration }}</td></tr>
-{{- end }}
-{{- if $w.RetryPolicy.MaxAttempts }}
-<tr><td>retry_policy.max_attempts</td><td>{{ $w.RetryPolicy.MaxAttempts }}</td></tr>
-{{- end }}
-{{- if gt $w.RetryPolicy.MaxInterval 0 }}
-<tr><td>retry_policy.max_interval</td><td>{{ $w.RetryPolicy.MaxInterval | fmtduration }}</td></tr>
-{{- end }}
-{{- if gt (len $w.RetryPolicy.NonRetryableErrorTypes) 0 }}
-<tr><td>retry_policy.non_retryable_error_types</td><td>{{ $w.RetryPolicy.NonRetryableErrorTypes | join "," }}</td></tr>
-{{- end }}
-{{- end }}
+{{- template "retry-options" (dict "Policy" $w.RetryPolicy "Prefix" "") }}
 {{- if gt $w.RunTimeout 0 }}
 <tr><td>run_timeout</td><td>{{ $w.RunTimeout | fmtduration }}</td></tr>
 {{- end }}
 {{- if $w.SearchAttributes }}
-<tr><td>search_attributes</td><td><pre><code>{{ $w.SearchAttributes }}</code></pre></td></tr>
+<tr><td>search_attributes</td><td>{{ template "option-code" $w.SearchAttributes }}</td></tr>
 {{- end }}
 {{- if $w.TaskQueue }}
-<tr><td>task_queue</td><td><pre><code>{{ $w.TaskQueue }}</code></pre></td></tr>
+<tr><td>task_queue</td><td><pre><code>{{ $w.TaskQueue | html }}</code></pre></td></tr>
 {{- end }}
 {{- if gt $w.TaskTimeout 0 }}
 <tr><td>task_timeout</td><td>{{ $w.TaskTimeout | fmtduration }}</td></tr>
 {{- end }}
-{{- if $w.XNS }}
-{{- if gt $w.XNS.HeartbeatInterval 0 }}
-<tr><td>xns.heartbeat_interval</td><td>{{ $w.XNS.HeartbeatInterval | fmtduration }}</td></tr>
+{{- if $w.Aliases }}
+<tr><td>aliases</td><td>{{ $w.Aliases | join ", " | html }}</td></tr>
 {{- end }}
-{{- if gt $w.XNS.HeartbeatTimeout 0 }}
-<tr><td>xns.heartbeat_timeout</td><td>{{ $w.XNS.HeartbeatTimeout | fmtduration }}</td></tr>
+{{- if $w.EnableEagerStart }}
+<tr><td>enable_eager_start</td><td>{{ $w.EnableEagerStart }}</td></tr>
 {{- end }}
-{{- if $w.XNS.Name }}
-<tr><td>xns.name</td><td>{{ $w.XNS.Name }}</td></tr>
+{{- with $w.Nexus }}
+{{- if .Disabled }}
+<tr><td>nexus.disabled</td><td>{{ .Disabled }}</td></tr>
 {{- end }}
-{{- if $w.XNS.RetryPolicy }}
-{{- if $w.XNS.RetryPolicy.BackoffCoefficient }}
-<tr><td>xns.retry_policy.backoff_coefficient</td><td>{{ $w.XNS.RetryPolicy.BackoffCoefficient }}</td></tr>
-{{- end }}
-{{- if gt $w.XNS.RetryPolicy.InitialInterval 0 }}
-<tr><td>xns.retry_policy.initial_interval</td><td>{{ $w.XNS.RetryPolicy.InitialInterval | fmtduration }}</td></tr>
-{{- end }}
-{{- if $w.XNS.RetryPolicy.MaxAttempts }}
-<tr><td>xns.retry_policy.max_attempts</td><td>{{ $w.XNS.RetryPolicy.MaxAttempts }}</td></tr>
-{{- end }}
-{{- if gt $w.XNS.RetryPolicy.MaxInterval 0 }}
-<tr><td>xns.retry_policy.max_interval</td><td>{{ $w.XNS.RetryPolicy.MaxInterval | fmtduration }}</td></tr>
-{{- end }}
-{{- if gt (len $w.XNS.RetryPolicy.NonRetryableErrorTypes) 0 }}
-<tr><td>xns.retry_policy.non_retryable_error_types</td><td>{{ $w.XNS.RetryPolicy.NonRetryableErrorTypes | join "," }}</td></tr>
+{{- if .Name }}
+<tr><td>nexus.name</td><td>{{ .Name | html }}</td></tr>
 {{- end }}
 {{- end }}
-{{- if gt $w.XNS.ScheduleToCloseTimeout 0 }}
-<tr><td>xns.schedule_to_close_timeout</td><td>{{ $w.XNS.ScheduleToCloseTimeout | fmtduration }}</td></tr>
+{{- template "priority-options" $w.Priority }}
+{{- if $w.TypedSearchAttributes }}
+<tr><td>typed_search_attributes</td><td>{{ template "option-code" $w.TypedSearchAttributes }}</td></tr>
 {{- end }}
-{{- if gt $w.XNS.ScheduleToStartTimeout 0 }}
-<tr><td>xns.schedule_to_start_timeout</td><td>{{ $w.XNS.ScheduleToStartTimeout | fmtduration }}</td></tr>
+{{- if $w.VersioningBehavior }}
+<tr><td>versioning_behavior</td><td><code>{{ $w.VersioningBehavior | html }}</code></td></tr>
 {{- end }}
-{{- if gt $w.XNS.StartToCloseTimeout 0 }}
-<tr><td>xns.start_to_close_timeout</td><td>{{ $w.XNS.StartToCloseTimeout | fmtduration }}</td></tr>
+{{- if $w.WaitForCancellation }}
+<tr><td>wait_for_cancellation</td><td>{{ $w.WaitForCancellation }}</td></tr>
 {{- end }}
-{{- if $w.XNS.TaskQueue }}
-<tr><td>xns.task_queue</td><td>{{ $w.XNS.TaskQueue }}</td></tr>
+{{- if $w.WorkflowIDConflictPolicy }}
+<tr><td>workflow_id_conflict_policy</td><td><code>{{ $w.WorkflowIDConflictPolicy | html }}</code></td></tr>
 {{- end }}
-{{- end }}
+{{- template "method-options" $w }}
 </table>
 
 {{- if gt (len $w.Queries) 0 }}
@@ -269,8 +377,15 @@ go_tags: {{ $f.GoTags }}{{- end }}</pre>{{- end }}</td>
 
 <table>
 <tr><th>Query</th></tr>
-{{- range $q := (mapkeys $w.Queries) }}
-<tr><td><a href="{{ docslink $q "-query" $currentPkg $data }}">{{ $q }}</a></td></tr>
+{{- range $ref := (mapkeys $w.Queries) }}
+{{- $opt := index $w.Queries $ref }}
+<tr><td>{{ template "relationship-link" (dict "Ref" $ref "Suffix" "-query" "Target" (index $data.Queries $ref) "CurrentPackage" $currentPkg "Data" $data) }}</td></tr>
+{{- if $opt.XNS }}
+<tr><td colspan="1"><table>
+<tr><th>Name</th><th>Value</th></tr>
+{{- template "xns-options" $opt.XNS }}
+</table></td></tr>
+{{- end }}
 {{- end }}
 </table>
 {{- end }}
@@ -281,9 +396,16 @@ go_tags: {{ $f.GoTags }}{{- end }}</pre>{{- end }}</td>
 
 <table>
 <tr><th>Signal</th><th>Start</th></tr>
-{{- range $s := (mapkeys $w.Signals) }}
-{{- $opt := index $w.Signals $s }}
-<tr><td><a href="{{ docslink $s "-signal" $currentPkg $data }}">{{ $s }}</a></td><td>{{ $opt.Start }}</td></tr>
+{{- range $ref := (mapkeys $w.Signals) }}
+{{- $opt := index $w.Signals $ref }}
+<tr><td>{{ template "relationship-link" (dict "Ref" $ref "Suffix" "-signal" "Target" (index $data.Signals $ref) "CurrentPackage" $currentPkg "Data" $data) }}</td><td>{{ $opt.Start }}</td></tr>
+{{- if or $opt.CLI $opt.XNS }}
+<tr><td colspan="2"><table>
+<tr><th>Name</th><th>Value</th></tr>
+{{- template "cli-options" $opt.CLI }}
+{{- template "xns-options" $opt.XNS }}
+</table></td></tr>
+{{- end }}
 {{- end }}
 </table>
 {{- end }}
@@ -294,13 +416,30 @@ go_tags: {{ $f.GoTags }}{{- end }}</pre>{{- end }}</td>
 
 <table>
 <tr><th>Update</th></tr>
-{{- range $u := (mapkeys $w.Updates) }}
-<tr><td><a href="{{ docslink $u "-update" $currentPkg $data }}">{{ $u }}</a></td></tr>
+{{- range $ref := (mapkeys $w.Updates) }}
+{{- $opt := index $w.Updates $ref }}
+<tr><td>{{ template "relationship-link" (dict "Ref" $ref "Suffix" "-update" "Target" (index $data.Updates $ref) "CurrentPackage" $currentPkg "Data" $data) }}</td></tr>
+{{- if or $opt.Start $opt.Validate $opt.WorkflowIDConflictPolicy $opt.CLI $opt.XNS }}
+<tr><td colspan="1"><table>
+<tr><th>Name</th><th>Value</th></tr>
+{{- if $opt.Start }}
+<tr><td>start</td><td>{{ $opt.Start }}</td></tr>
+{{- end }}
+{{- if $opt.Validate }}
+<tr><td>validate</td><td>{{ $opt.Validate | html }}</td></tr>
+{{- end }}
+{{- if $opt.WorkflowIDConflictPolicy }}
+<tr><td>workflow_id_conflict_policy</td><td><code>{{ $opt.WorkflowIDConflictPolicy | html }}</code></td></tr>
+{{- end }}
+{{- template "cli-options" $opt.CLI }}
+{{- template "xns-options" $opt.XNS }}
+</table></td></tr>
+{{- end }}
 {{- end }}
 </table>
 {{- end }}
-{{- end }} {{/* range workflows */}}
-{{- end }} {{/* if workflows > 0 */}}
+{{- end }}{{/* range workflows */}}
+{{- end }}{{/* if workflows > 0 */}}
 
 
 
@@ -335,8 +474,17 @@ go_tags: {{ $f.GoTags }}{{- end }}</pre>{{- end }}</td>
 
 {{ template "message" (dict "Msg" (index $data.Messages $q.Output) "CurrentPackage" $currentPkg "Data" $data) }}
 {{- end }}
-{{- end }} {{/* range queries */}}
-{{- end }} {{/* if queries > 0 */}}
+{{- if $q.HasNonDefaultOptions }}
+
+**Defaults:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+{{- template "method-options" $q }}
+</table>
+{{- end }}
+{{- end }}{{/* range queries */}}
+{{- end }}{{/* if queries > 0 */}}
 
 {{- if (gt (len $svc.Signals) 0) }}
 
@@ -361,8 +509,17 @@ go_tags: {{ $f.GoTags }}{{- end }}</pre>{{- end }}</td>
 
 {{ template "message" (dict "Msg" (index $data.Messages $s.Input) "CurrentPackage" $currentPkg "Data" $data) }}
 {{- end }}
-{{- end }} {{/* range signals */}}
-{{- end }} {{/* if signals > 0 */}}
+{{- if $s.HasNonDefaultOptions }}
+
+**Defaults:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+{{- template "method-options" $s }}
+</table>
+{{- end }}
+{{- end }}{{/* range signals */}}
+{{- end }}{{/* if signals > 0 */}}
 
 
 
@@ -403,12 +560,16 @@ go_tags: {{ $f.GoTags }}{{- end }}</pre>{{- end }}</td>
 
 <table>
 <tr><th>Name</th><th>Value</th></tr>
+{{- if $u.ID }}
+<tr><td>id</td><td>{{ template "option-code" $u.ID }}</td></tr>
+{{- end }}
 {{- if $u.Validate }}
 <tr><td>validate</td><td>{{ $u.Validate }}</td></tr>
 {{- end }}
-{{- if $u.WaitPolicy }}
-<tr><td>wait_policy</td><td><pre>{{ $u.WaitPolicy }}</pre></td></tr>
+{{- if $u.WaitForStage }}
+<tr><td>wait_for_stage</td><td><code>{{ $u.WaitForStage | html }}</code></td></tr>
 {{- end }}
+{{- template "method-options" $u }}
 </table>
 {{- end }}
 {{- end }}
@@ -453,45 +614,30 @@ go_tags: {{ $f.GoTags }}{{- end }}</pre>{{- end }}</td>
 
 <table>
 <tr><th>Name</th><th>Value</th></tr>
-{{- if gt $a.HeartbeatTimeout 0 }}
+{{- if $a.HasHeartbeatTimeout }}
 <tr><td>heartbeat_timeout</td><td>{{ $a.HeartbeatTimeout | fmtduration }}</td></tr>
 {{- end }}
-{{- if $a.RetryPolicy }}
-{{- if $a.RetryPolicy.BackoffCoefficient }}
-<tr><td>retry_policy.backoff_coefficient</td><td>{{ $a.RetryPolicy.BackoffCoefficient }}</td></tr>
-{{- end }}
-{{- if gt $a.RetryPolicy.InitialInterval 0 }}
-<tr><td>retry_policy.initial_interval</td><td>{{ $a.RetryPolicy.InitialInterval | fmtduration }}</td></tr>
-{{- end }}
-{{- if $a.RetryPolicy.MaxAttempts }}
-<tr><td>retry_policy.max_attempts</td><td>{{ $a.RetryPolicy.MaxAttempts }}</td></tr>
-{{- end }}
-{{- if gt $a.RetryPolicy.MaxInterval 0 }}
-<tr><td>retry_policy.max_interval</td><td>{{ $a.RetryPolicy.MaxInterval | fmtduration }}</td></tr>
-{{- end }}
-{{- if gt (len $a.RetryPolicy.NonRetryableErrorTypes) 0 }}
-<tr><td>retry_policy.non_retryable_error_types</td><td>{{ $a.RetryPolicy.NonRetryableErrorTypes | join "," }}</td></tr>
-{{- end }}
-{{- end }}
-{{- if gt $a.ScheduleToCloseTimeout 0 }}
+{{- template "priority-options" $a.Priority }}
+{{- template "retry-options" (dict "Policy" $a.RetryPolicy "Prefix" "") }}
+{{- if $a.HasScheduleToCloseTimeout }}
 <tr><td>schedule_to_close_timeout</td><td>{{ $a.ScheduleToCloseTimeout | fmtduration }}</td></tr>
 {{- end }}
-{{- if gt $a.ScheduleToStartTimeout 0 }}
+{{- if $a.HasScheduleToStartTimeout }}
 <tr><td>schedule_to_start_timeout</td><td>{{ $a.ScheduleToStartTimeout | fmtduration }}</td></tr>
 {{- end }}
-{{- if gt $a.StartToCloseTimeout 0 }}
+{{- if $a.HasStartToCloseTimeout }}
 <tr><td>start_to_close_timeout</td><td>{{ $a.StartToCloseTimeout | fmtduration }}</td></tr>
 {{- end }}
 {{- if $a.WaitForCancellation }}
 <tr><td>wait_for_cancellation</td><td>{{ $a.WaitForCancellation }}</td></tr>
 {{- end }}
 {{- if $a.TaskQueue }}
-<tr><td>task_queue</td><td>{{ $a.TaskQueue }}</td></tr>
+<tr><td>task_queue</td><td>{{ $a.TaskQueue | html }}</td></tr>
 {{- end }}
 </table>
-{{- end }} {{/* if $a.HasNonDefaultOptions */}}
-{{- end }} {{/* range $pkg.Activities */}}
-{{- end }} {{/* if gt len($pkg.Activities) 0 */}}
+{{- end }}{{/* if $a.HasNonDefaultOptions */}}
+{{- end }}{{/* range $pkg.Activities */}}
+{{- end }}{{/* if gt len($pkg.Activities) 0 */}}
 {{- end }}
 {{- end }}
 {{- end -}}

@@ -27,6 +27,13 @@
 <a name="test-xnsheartbeat-v1-xnsheartbeatcallerservice"></a>
 ## test.xnsheartbeat.v1.XnsHeartbeatCallerService
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>xnsheartbeat-caller-v1</td></tr>
+</table>
+
 <a name="test-xnsheartbeat-v1-xnsheartbeatcallerservice-workflows"></a>
 ### Workflows
 
@@ -39,10 +46,17 @@
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
-</table>     
+</table>
 
 <a name="test-xnsheartbeat-v1-xnsheartbeatservice"></a>
 ## test.xnsheartbeat.v1.XnsHeartbeatService
+
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>xnsheartbeat-v1</td></tr>
+</table>
 
 <a name="test-xnsheartbeat-v1-xnsheartbeatservice-workflows"></a>
 ### Workflows
@@ -80,7 +94,13 @@
 <table>
 <tr><th>Update</th></tr>
 <tr><td><a href="#test-xnsheartbeat-v1-xnsheartbeatservice-testupdate-update">test.xnsheartbeat.v1.XnsHeartbeatService.TestUpdate</a></td></tr>
-</table>   
+<tr><td colspan="1"><table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>start</td><td>true</td></tr>
+<tr><td>xns.heartbeat_interval</td><td>10 seconds</td></tr>
+<tr><td>xns.heartbeat_timeout</td><td>30 seconds</td></tr>
+</table></td></tr>
+</table>
 
 <a name="test-xnsheartbeat-v1-xnsheartbeatservice-signals"></a>
 ### Signals
@@ -93,7 +113,7 @@
 
 **Input:** [test.xnsheartbeat.v1.TestSignalInput](#test-xnsheartbeat-v1-testsignalinput)
 
-  
+
 
 <a name="test-xnsheartbeat-v1-xnsheartbeatservice-updates"></a>
 ### Updates
@@ -110,7 +130,7 @@
 
 **Output:** [test.xnsheartbeat.v1.TestUpdateOutput](#test-xnsheartbeat-v1-testupdateoutput)
 
- 
+
 
 <a name="test-xnsheartbeat-v1-messages"></a>
 ## Messages

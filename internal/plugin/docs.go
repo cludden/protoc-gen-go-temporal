@@ -63,8 +63,8 @@ func renderDocs(p *protogen.Plugin, cfg *Config) error {
 			"slug": func(input string) string {
 				return slug.Make(input)
 			},
-			"docslink": func(fqdn, suffix, currentPkg string, d *docs.Data) string {
-				return docslinkFor(fqdn, suffix, currentPkg, d, perPkgFilename)
+			"docslink": func(fqdn, suffix, currentPkg string, d *docs.Data, displayName ...string) string {
+				return docslinkFor(fqdn, suffix, currentPkg, d, perPkgFilename, displayName...)
 			},
 			"mapkeys": sortedMapKeys,
 		}).
@@ -259,8 +259,12 @@ func isDocsDirMode(p string) bool {
 // single-file mode (empty currentPkg) and for intra-package refs it returns
 // a bare anchor; cross-package refs in directory mode produce a relative
 // path to the target package's per-package file.
-func docslinkFor(fqdn, suffix, currentPkg string, data *docs.Data, perPkgFilename string) string {
-	anchor := slug.Make(fqdn) + suffix
+func docslinkFor(fqdn, suffix, currentPkg string, data *docs.Data, perPkgFilename string, displayName ...string) string {
+	anchorName := fqdn
+	if len(displayName) != 0 {
+		anchorName = displayName[0]
+	}
+	anchor := slug.Make(anchorName) + suffix
 	if currentPkg == "" || data == nil {
 		return "#" + anchor
 	}

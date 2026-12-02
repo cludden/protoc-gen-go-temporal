@@ -24,6 +24,13 @@
 <a name="issue_125-v1-issue125service"></a>
 ## issue_125.v1.Issue125Service
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>issue-125-v1</td></tr>
+</table>
+
 <a name="issue_125-v1-issue125service-workflows"></a>
 ### Workflows
 
@@ -79,7 +86,7 @@ go_name: Result</pre></td>
 <tr><th>Update</th></tr>
 <tr><td><a href="#issue_125-v1-issue125service-bar-update">issue_125.v1.Issue125Service.Bar</a></td></tr>
 <tr><td><a href="#issue_125-v1-issue125service-baz-update">issue_125.v1.Issue125Service.Baz</a></td></tr>
-</table>    
+</table>
 
 <a name="issue_125-v1-issue125service-updates"></a>
 ### Updates
@@ -162,7 +169,7 @@ go_name: Id</pre></td>
 json_name: result
 go_name: Result</pre></td>
 </tr>
-</table> 
+</table>
 
 <a name="issue_125-v1-messages"></a>
 ## Messages

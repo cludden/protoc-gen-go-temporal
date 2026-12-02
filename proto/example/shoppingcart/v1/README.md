@@ -31,6 +31,13 @@
 <a name="example-shoppingcart-v1-shoppingcart"></a>
 ## example.shoppingcart.v1.ShoppingCart
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>example-shoppingcart-v1</td></tr>
+</table>
+
 <a name="example-shoppingcart-v1-shoppingcart-workflows"></a>
 ### Workflows
 
@@ -99,7 +106,14 @@ go_name: Cart</pre></td>
 <table>
 <tr><th>Update</th></tr>
 <tr><td><a href="#example-shoppingcart-v1-shoppingcart-updatecart-update">example.shoppingcart.v1.ShoppingCart.UpdateCart</a></td></tr>
-</table>  
+<tr><td colspan="1"><table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>start</td><td>true</td></tr>
+<tr><td>workflow_id_conflict_policy</td><td><code>WORKFLOW_ID_CONFLICT_POLICY_USE_EXISTING</code></td></tr>
+<tr><td>xns.heartbeat_interval</td><td>10 seconds</td></tr>
+<tr><td>xns.parent_close_policy</td><td><code>PARENT_CLOSE_POLICY_REQUEST_CANCEL</code></td></tr>
+</table></td></tr>
+</table>
 
 <a name="example-shoppingcart-v1-shoppingcart-queries"></a>
 ### Queries
@@ -129,7 +143,7 @@ go_name: Cart</pre></td>
 json_name: cart
 go_name: Cart</pre></td>
 </tr>
-</table>  
+</table>
 
 <a name="example-shoppingcart-v1-shoppingcart-signals"></a>
 ### Signals
@@ -142,7 +156,7 @@ go_name: Cart</pre></td>
 
 **Input:** [example.shoppingcart.v1.CheckoutInput](#example-shoppingcart-v1-checkoutinput)
 
-  
+
 
 <a name="example-shoppingcart-v1-shoppingcart-updates"></a>
 ### Updates
@@ -197,8 +211,9 @@ go_name: Cart</pre></td>
 
 <table>
 <tr><th>Name</th><th>Value</th></tr>
+<tr><td>id</td><td><pre><code>example.shoppingcart.v1.UpdateCart/${! nanoid() }</code></pre></td></tr>
 <tr><td>validate</td><td>true</td></tr>
-</table> 
+</table>
 
 <a name="example-shoppingcart-v1-messages"></a>
 ## Messages

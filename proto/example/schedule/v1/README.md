@@ -17,6 +17,13 @@
 <a name="example-schedule-v1-example"></a>
 ## example.schedule.v1.Example
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>schedule-v1</td></tr>
+</table>
+
 <a name="example-schedule-v1-example-workflows"></a>
 ### Workflows
 
@@ -50,7 +57,7 @@ go_name: StartedAt</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
-</table>     
+</table>
 
 <a name="example-schedule-v1-messages"></a>
 ## Messages

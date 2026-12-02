@@ -19,6 +19,13 @@
 <a name="example-searchattributes-v1-example"></a>
 ## example.searchattributes.v1.Example
 
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>searchattributes</td></tr>
+</table>
+
 <a name="example-searchattributes-v1-example-workflows"></a>
 ### Workflows
 
@@ -79,12 +86,12 @@ go_name: CustomTextField</pre></td>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id</td><td><pre><code>search_attributes_${! uuid_v4() }</code></pre></td></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
-<tr><td>search_attributes</td><td><pre><code>CustomKeywordField = customKeywordField 
-CustomTextField = customTextField 
-CustomIntField = customIntField.int64() 
-CustomDoubleField = customDoubleField 
-CustomBoolField = customBoolField 
-CustomDatetimeField = customDatetimeField.ts_parse("2006-01-02T15:04:05Z")</code></pre></td></tr>
+<tr><td>search_attributes</td><td><pre><code>CustomKeywordField = customKeywordField&#32;
+CustomTextField = customTextField&#32;
+CustomIntField = customIntField.int64()&#32;
+CustomDoubleField = customDoubleField&#32;
+CustomBoolField = customBoolField&#32;
+CustomDatetimeField = customDatetimeField.ts_parse(&#34;2006-01-02T15:04:05Z&#34;)</code></pre></td></tr>
 </table>
 
 ---
@@ -203,7 +210,14 @@ go_name: CustomTextField</pre></td>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>id</td><td><pre><code>searchattributes.v1.TypedSearchAttributes/${! uuid_v4() }</code></pre></td></tr>
 <tr><td>id_reuse_policy</td><td><pre><code>WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED</code></pre></td></tr>
-</table>     
+<tr><td>typed_search_attributes</td><td><pre><code>keyword.CustomKeywordField = customKeywordField&#32;
+string.CustomTextField = customTextField&#32;
+int64.CustomIntField = customIntField.int64()&#32;
+float64.CustomDoubleField = customDoubleField&#32;
+bool.CustomBoolField = customBoolField&#32;
+time.CustomDatetimeField = customDatetimeField.ts_parse(&#34;2006-01-02T15:04:05Z&#34;)&#32;
+keyword_list.CustomKeywordListField = customKeywordListField</code></pre></td></tr>
+</table>
 
 <a name="example-searchattributes-v1-messages"></a>
 ## Messages

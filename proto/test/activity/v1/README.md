@@ -20,7 +20,14 @@
 ## Services
 
 <a name="test-activity-v1-example"></a>
-## test.activity.v1.Example   
+## test.activity.v1.Example
+
+**Options:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>task_queue</td><td>example-v1</td></tr>
+</table>
 
 <a name="test-activity-v1-example-activities"></a>
 ### Activities
@@ -53,7 +60,7 @@ go_name: Input</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>10 seconds</td></tr>
-</table> 
+</table>
 
 ---
 <a name="test-activity-v1-example-baz-activity"></a>
@@ -83,7 +90,7 @@ go_name: Output</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>10 seconds</td></tr>
-</table> 
+</table>
 
 ---
 <a name="test-activity-v1-example-foo-activity"></a>
@@ -130,7 +137,7 @@ go_name: Output</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>10 seconds</td></tr>
-</table> 
+</table>
 
 ---
 <a name="test-activity-v1-example-qux-activity"></a>
@@ -143,7 +150,7 @@ go_name: Output</pre></td>
 <table>
 <tr><th>Name</th><th>Value</th></tr>
 <tr><td>start_to_close_timeout</td><td>10 seconds</td></tr>
-</table>   
+</table>
 
 <a name="test-activity-v1-messages"></a>
 ## Messages

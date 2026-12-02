@@ -12,6 +12,7 @@ import (
 
 	patch "github.com/alta/protopatch/patch/gopb"
 	temporalv1 "github.com/cludden/protoc-gen-go-temporal/gen/temporal/v1"
+	commonpb "go.temporal.io/api/common/v1"
 	"google.golang.org/protobuf/compiler/protogen"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
@@ -21,19 +22,24 @@ import (
 type (
 	Activity struct {
 		Descriptor
-		Comments               Comments
-		Deprecated             bool
-		HasNonDefaultOptions   bool
-		HeartbeatTimeout       time.Duration
-		Input                  string
-		Name                   string
-		Output                 string
-		RetryPolicy            *RetryPolicy
-		ScheduleToCloseTimeout time.Duration
-		ScheduleToStartTimeout time.Duration
-		StartToCloseTimeout    time.Duration
-		WaitForCancellation    bool
-		TaskQueue              string
+		Comments                  Comments
+		Deprecated                bool
+		HasHeartbeatTimeout       bool
+		HasNonDefaultOptions      bool
+		HasScheduleToCloseTimeout bool
+		HasScheduleToStartTimeout bool
+		HasStartToCloseTimeout    bool
+		HeartbeatTimeout          time.Duration
+		Input                     string
+		Name                      string
+		Output                    string
+		Priority                  *commonpb.Priority
+		RetryPolicy               *RetryPolicy
+		ScheduleToCloseTimeout    time.Duration
+		ScheduleToStartTimeout    time.Duration
+		StartToCloseTimeout       time.Duration
+		WaitForCancellation       bool
+		TaskQueue                 string
 	}
 
 	Comments struct {
@@ -108,6 +114,9 @@ type (
 
 	Query struct {
 		Descriptor
+		CLI                  *temporalv1.CLICommandOptions
+		CommandIgnore        bool
+		Patches              []*temporalv1.Patch
 		Comments             Comments
 		Deprecated           bool
 		HasNonDefaultOptions bool
@@ -128,9 +137,14 @@ type (
 	Service struct {
 		Descriptor
 		Activities           []string
+		CLI                  *temporalv1.CLIOptions
 		Comments             Comments
 		Deprecated           bool
+		HasNonDefaultOptions bool
 		HasTemporalResources bool
+		Namespace            string
+		Nexus                *temporalv1.NexusServiceOptions
+		Patches              []*temporalv1.Patch
 		Queries              []string
 		Signals              []string
 		TaskQueue            string
@@ -140,6 +154,9 @@ type (
 
 	Signal struct {
 		Descriptor
+		CLI                  *temporalv1.CLICommandOptions
+		CommandIgnore        bool
+		Patches              []*temporalv1.Patch
 		Comments             Comments
 		Deprecated           bool
 		HasNonDefaultOptions bool
@@ -150,6 +167,10 @@ type (
 
 	Update struct {
 		Descriptor
+		ID                   string
+		CLI                  *temporalv1.CLICommandOptions
+		CommandIgnore        bool
+		Patches              []*temporalv1.Patch
 		Comments             Comments
 		Deprecated           bool
 		HasNonDefaultOptions bool
@@ -158,49 +179,77 @@ type (
 		Output               string
 		Validate             bool
 		WaitPolicy           string
+		WaitForStage         string
 		XNS                  *XNS
 	}
 
 	Workflow struct {
 		Descriptor
-		Comments            Comments
-		Deprecated          bool
-		ExecutionTimeout    time.Duration
-		ID                  string
-		IDReusePolicy       string
-		Input               string
-		Name                string
-		Output              string
-		ParentClosePolicy   string
-		Queries             map[string]WorkflowQuery
-		RetryPolicy         *RetryPolicy
-		RunTimeout          time.Duration
-		SearchAttributes    string
-		Signals             map[string]WorkflowSignal
-		TaskQueue           string
-		TaskTimeout         time.Duration
-		Updates             map[string]WorkflowUpdate
-		WaitForCancellation bool
-		XNS                 *XNS
+		Aliases                  []string
+		EnableEagerStart         bool
+		Nexus                    *temporalv1.NexusOperationOptions
+		Priority                 *commonpb.Priority
+		TypedSearchAttributes    string
+		VersioningBehavior       string
+		WorkflowIDConflictPolicy string
+		CLI                      *temporalv1.CLICommandOptions
+		CommandIgnore            bool
+		Patches                  []*temporalv1.Patch
+		Comments                 Comments
+		Deprecated               bool
+		ExecutionTimeout         time.Duration
+		ID                       string
+		IDReusePolicy            string
+		Input                    string
+		Name                     string
+		Output                   string
+		ParentClosePolicy        string
+		Queries                  map[string]WorkflowQuery
+		RetryPolicy              *RetryPolicy
+		RunTimeout               time.Duration
+		SearchAttributes         string
+		Signals                  map[string]WorkflowSignal
+		TaskQueue                string
+		TaskTimeout              time.Duration
+		Updates                  map[string]WorkflowUpdate
+		WaitForCancellation      bool
+		XNS                      *XNS
 	}
 
-	WorkflowQuery struct{}
+	WorkflowQuery struct {
+		XNS *XNS
+	}
 
 	WorkflowSignal struct {
+		CLI   *temporalv1.CLICommandOptions
 		Start bool
+		XNS   *XNS
 	}
 
-	WorkflowUpdate struct{}
+	WorkflowUpdate struct {
+		CLI                      *temporalv1.CLICommandOptions
+		Start                    bool
+		Validate                 *bool
+		WorkflowIDConflictPolicy string
+		XNS                      *XNS
+	}
 
 	XNS struct {
-		HeartbeatInterval      time.Duration
-		HeartbeatTimeout       time.Duration
-		Name                   string
-		RetryPolicy            *RetryPolicy
-		ScheduleToCloseTimeout time.Duration
-		ScheduleToStartTimeout time.Duration
-		StartToCloseTimeout    time.Duration
-		TaskQueue              string
+		ExplicitlyEmpty           bool
+		ParentClosePolicy         string
+		HasHeartbeatInterval      bool
+		HasHeartbeatTimeout       bool
+		HasScheduleToCloseTimeout bool
+		HasScheduleToStartTimeout bool
+		HasStartToCloseTimeout    bool
+		HeartbeatInterval         time.Duration
+		HeartbeatTimeout          time.Duration
+		Name                      string
+		RetryPolicy               *RetryPolicy
+		ScheduleToCloseTimeout    time.Duration
+		ScheduleToStartTimeout    time.Duration
+		StartToCloseTimeout       time.Duration
+		TaskQueue                 string
 	}
 )
 
@@ -330,9 +379,11 @@ func Parse(p *protogen.Plugin) (*Data, error) {
 			if !ok {
 				continue
 			}
+			cli, _ := proto.GetExtension(s.Desc.Options(), temporalv1.E_Cli).(*temporalv1.CLIOptions)
 
 			svc := Service{
 				Activities: []string{},
+				CLI:        cli,
 				Comments:   parseComments(s.Comments),
 				Descriptor: Descriptor{
 					Name:     string(s.Desc.Name()),
@@ -340,19 +391,36 @@ func Parse(p *protogen.Plugin) (*Data, error) {
 					File:     file,
 					Package:  pkgName,
 				},
+				Namespace: opts.GetNamespace(), //nolint:staticcheck
+				Nexus:     opts.GetNexus(),
+				Patches:   opts.GetPatches(),
 				Queries:   []string{},
 				Signals:   []string{},
 				TaskQueue: opts.GetTaskQueue(),
 				Updates:   []string{},
 				Workflows: []string{},
 			}
+			svc.HasNonDefaultOptions = svc.TaskQueue != "" || svc.Namespace != "" || len(svc.Patches) > 0 ||
+				svc.Nexus.GetEnabled() || svc.Nexus.GetName() != "" || hasCLIOptions(cli)
 
 			for _, m := range s.Methods {
-				if opts, ok := proto.GetExtension(m.Desc.Options(), temporalv1.E_Workflow).(*temporalv1.WorkflowOptions); ok && opts != nil {
+				methodOptions := m.Desc.Options().(*descriptorpb.MethodOptions)
+				command, _ := proto.GetExtension(methodOptions, temporalv1.E_Command).(*temporalv1.CommandOptions) //nolint:staticcheck
+				if opts, ok := proto.GetExtension(methodOptions, temporalv1.E_Workflow).(*temporalv1.WorkflowOptions); ok && opts != nil {
 					workflow := Workflow{
-						Comments:         parseComments(m.Comments),
-						Deprecated:       m.Desc.Options().(*descriptorpb.MethodOptions).GetDeprecated(),
-						ExecutionTimeout: opts.GetExecutionTimeout().AsDuration(),
+						CLI:                      parseCLI(opts.GetCli()),
+						CommandIgnore:            command.GetIgnore(),
+						Patches:                  opts.GetPatches(),
+						Comments:                 parseComments(m.Comments),
+						Deprecated:               methodOptions.GetDeprecated(),
+						ExecutionTimeout:         opts.GetExecutionTimeout().AsDuration(),
+						Aliases:                  opts.GetAliases(),
+						EnableEagerStart:         opts.GetEnableEagerStart(),
+						Nexus:                    opts.GetNexus(),
+						Priority:                 parsePriority(opts.GetPriority()),
+						TypedSearchAttributes:    strings.TrimSpace(opts.GetTypedSearchAttributes()),
+						VersioningBehavior:       enumOption(opts.GetVersioningBehavior()),
+						WorkflowIDConflictPolicy: enumOption(opts.GetWorkflowIdConflictPolicy()),
 						Descriptor: Descriptor{
 							Name:     string(m.Desc.Name()),
 							FullName: string(m.Desc.FullName()),
@@ -390,27 +458,39 @@ func Parse(p *protogen.Plugin) (*Data, error) {
 						workflow.ParentClosePolicy = v.String()
 					}
 
-					svcPrefix := strings.Split(workflow.FullName, ".")
 					for _, q := range opts.GetQuery() {
-						workflow.Queries[fmt.Sprintf("%s.%s", strings.Join(svcPrefix[:len(svcPrefix)-1], "."), q.GetRef())] = WorkflowQuery{}
+						workflow.Queries[methodRef(m.Desc.FullName(), q.GetRef())] = WorkflowQuery{
+							XNS: parseXNSOverride(q.GetXns()),
+						}
 					}
 					for _, s := range opts.GetSignal() {
-						workflow.Signals[fmt.Sprintf("%s.%s", strings.Join(svcPrefix[:len(svcPrefix)-1], "."), s.GetRef())] = WorkflowSignal{
+						workflow.Signals[methodRef(m.Desc.FullName(), s.GetRef())] = WorkflowSignal{
+							CLI:   parseCLI(s.GetCli()),
 							Start: s.GetStart(),
+							XNS:   parseXNSOverride(s.GetXns()),
 						}
 					}
 					for _, u := range opts.GetUpdate() {
-						workflow.Updates[fmt.Sprintf("%s.%s", strings.Join(svcPrefix[:len(svcPrefix)-1], "."), u.GetRef())] = WorkflowUpdate{}
+						workflow.Updates[methodRef(m.Desc.FullName(), u.GetRef())] = WorkflowUpdate{
+							CLI:                      parseCLI(u.GetCli()),
+							Start:                    u.GetStart(),
+							Validate:                 u.Validate,
+							WorkflowIDConflictPolicy: enumOption(u.GetWorkflowIdConflictPolicy()),
+							XNS:                      parseXNSOverride(u.GetXns()),
+						}
 					}
 
 					svc.Workflows = append(svc.Workflows, workflow.FullName)
 					data.Workflows[workflow.FullName] = workflow
 				}
 
-				if opts, ok := proto.GetExtension(m.Desc.Options(), temporalv1.E_Query).(*temporalv1.QueryOptions); ok && opts != nil {
+				if opts, ok := proto.GetExtension(methodOptions, temporalv1.E_Query).(*temporalv1.QueryOptions); ok && opts != nil {
 					query := Query{
-						Comments:   parseComments(m.Comments),
-						Deprecated: m.Desc.Options().(*descriptorpb.MethodOptions).GetDeprecated(),
+						CLI:           parseCLI(opts.GetCli()),
+						CommandIgnore: command.GetIgnore(),
+						Patches:       opts.GetPatches(),
+						Comments:      parseComments(m.Comments),
+						Deprecated:    methodOptions.GetDeprecated(),
 						Descriptor: Descriptor{
 							Name:     string(m.Desc.Name()),
 							FullName: string(m.Desc.FullName()),
@@ -434,18 +514,19 @@ func Parse(p *protogen.Plugin) (*Data, error) {
 						query.Name = string(m.Desc.FullName())
 					}
 
-					if query.XNS != nil {
-						query.HasNonDefaultOptions = true
-					}
+					query.HasNonDefaultOptions = query.XNS != nil || query.CLI != nil || query.CommandIgnore || len(query.Patches) > 0
 
 					svc.Queries = append(svc.Queries, query.FullName)
 					data.Queries[query.FullName] = query
 				}
 
-				if opts, ok := proto.GetExtension(m.Desc.Options(), temporalv1.E_Signal).(*temporalv1.SignalOptions); ok && opts != nil {
+				if opts, ok := proto.GetExtension(methodOptions, temporalv1.E_Signal).(*temporalv1.SignalOptions); ok && opts != nil {
 					signal := Signal{
-						Comments:   parseComments(m.Comments),
-						Deprecated: m.Desc.Options().(*descriptorpb.MethodOptions).GetDeprecated(),
+						CLI:           parseCLI(opts.GetCli()),
+						CommandIgnore: command.GetIgnore(),
+						Patches:       opts.GetPatches(),
+						Comments:      parseComments(m.Comments),
+						Deprecated:    methodOptions.GetDeprecated(),
 						Descriptor: Descriptor{
 							Name:     string(m.Desc.Name()),
 							FullName: string(m.Desc.FullName()),
@@ -465,24 +546,26 @@ func Parse(p *protogen.Plugin) (*Data, error) {
 						signal.Name = string(m.Desc.FullName())
 					}
 
-					if signal.XNS != nil {
-						signal.HasNonDefaultOptions = true
-					}
+					signal.HasNonDefaultOptions = signal.XNS != nil || signal.CLI != nil || signal.CommandIgnore || len(signal.Patches) > 0
 
 					svc.Signals = append(svc.Signals, signal.FullName)
 					data.Signals[signal.FullName] = signal
 				}
 
-				if opts, ok := proto.GetExtension(m.Desc.Options(), temporalv1.E_Update).(*temporalv1.UpdateOptions); ok && opts != nil {
+				if opts, ok := proto.GetExtension(methodOptions, temporalv1.E_Update).(*temporalv1.UpdateOptions); ok && opts != nil {
 					update := Update{
-						Comments:   parseComments(m.Comments),
-						Deprecated: m.Desc.Options().(*descriptorpb.MethodOptions).GetDeprecated(),
+						CLI:           parseCLI(opts.GetCli()),
+						CommandIgnore: command.GetIgnore(),
+						Patches:       opts.GetPatches(),
+						Comments:      parseComments(m.Comments),
+						Deprecated:    methodOptions.GetDeprecated(),
 						Descriptor: Descriptor{
 							Name:     string(m.Desc.Name()),
 							FullName: string(m.Desc.FullName()),
 							File:     file,
 							Package:  pkgName,
 						},
+						ID:       opts.GetId(),
 						Validate: opts.GetValidate(),
 						XNS:      parseXNS(opts.GetXns()),
 					}
@@ -499,35 +582,42 @@ func Parse(p *protogen.Plugin) (*Data, error) {
 					} else {
 						update.Name = string(m.Desc.FullName())
 					}
-					if v := opts.GetWaitPolicy(); v != temporalv1.WaitPolicy_WAIT_POLICY_UNSPECIFIED {
-						update.WaitPolicy = v.String()
+					update.WaitPolicy = enumOption(opts.GetWaitPolicy()) //nolint:staticcheck
+					update.WaitForStage = enumOption(opts.GetWaitForStage())
+					if update.WaitForStage == "" {
+						update.WaitForStage = update.WaitPolicy
 					}
 
-					if update.Validate || update.WaitPolicy != "" || update.XNS != nil {
-						update.HasNonDefaultOptions = true
-					}
+					update.HasNonDefaultOptions = update.ID != "" || update.Validate ||
+						update.WaitForStage != "" || update.XNS != nil || update.CLI != nil ||
+						update.CommandIgnore || len(update.Patches) > 0
 
 					svc.Updates = append(svc.Updates, update.FullName)
 					data.Updates[update.FullName] = update
 				}
 
-				if opts, ok := proto.GetExtension(m.Desc.Options(), temporalv1.E_Activity).(*temporalv1.ActivityOptions); ok && opts != nil {
+				if opts, ok := proto.GetExtension(methodOptions, temporalv1.E_Activity).(*temporalv1.ActivityOptions); ok && opts != nil {
 					activity := Activity{
 						Comments:   parseComments(m.Comments),
-						Deprecated: m.Desc.Options().(*descriptorpb.MethodOptions).GetDeprecated(),
+						Deprecated: methodOptions.GetDeprecated(),
 						Descriptor: Descriptor{
 							Name:     string(m.Desc.Name()),
 							FullName: string(m.Desc.FullName()),
 							File:     file,
 							Package:  pkgName,
 						},
-						HeartbeatTimeout:       opts.GetHeartbeatTimeout().AsDuration(),
-						RetryPolicy:            parseRetryPolicy(opts.GetRetryPolicy()),
-						ScheduleToCloseTimeout: opts.GetScheduleToCloseTimeout().AsDuration(),
-						ScheduleToStartTimeout: opts.GetScheduleToStartTimeout().AsDuration(),
-						StartToCloseTimeout:    opts.GetStartToCloseTimeout().AsDuration(),
-						WaitForCancellation:    opts.GetWaitForCancellation(),
-						TaskQueue:              opts.GetTaskQueue(),
+						HasHeartbeatTimeout:       opts.GetHeartbeatTimeout() != nil,
+						HasScheduleToCloseTimeout: opts.GetScheduleToCloseTimeout() != nil,
+						HasScheduleToStartTimeout: opts.GetScheduleToStartTimeout() != nil,
+						HasStartToCloseTimeout:    opts.GetStartToCloseTimeout() != nil,
+						HeartbeatTimeout:          opts.GetHeartbeatTimeout().AsDuration(),
+						Priority:                  parsePriority(opts.GetPriority()),
+						RetryPolicy:               parseRetryPolicy(opts.GetRetryPolicy()),
+						ScheduleToCloseTimeout:    opts.GetScheduleToCloseTimeout().AsDuration(),
+						ScheduleToStartTimeout:    opts.GetScheduleToStartTimeout().AsDuration(),
+						StartToCloseTimeout:       opts.GetStartToCloseTimeout().AsDuration(),
+						WaitForCancellation:       opts.GetWaitForCancellation(),
+						TaskQueue:                 opts.GetTaskQueue(),
 					}
 
 					if notEmpty(m.Input) {
@@ -544,11 +634,12 @@ func Parse(p *protogen.Plugin) (*Data, error) {
 					}
 
 					switch {
-					case activity.HeartbeatTimeout > 0,
+					case activity.HasHeartbeatTimeout,
 						activity.RetryPolicy != nil,
-						activity.ScheduleToCloseTimeout > 0,
-						activity.ScheduleToStartTimeout > 0,
-						activity.StartToCloseTimeout > 0,
+						activity.HasScheduleToCloseTimeout,
+						activity.HasScheduleToStartTimeout,
+						activity.HasStartToCloseTimeout,
+						activity.Priority != nil,
 						activity.WaitForCancellation,
 						activity.TaskQueue != "":
 						activity.HasNonDefaultOptions = true
@@ -653,6 +744,47 @@ func parseEnum(file File, pkgName string, e *protogen.Enum) Enum {
 	return enum
 }
 
+func methodRef(parent protoreflect.FullName, ref string) string {
+	if strings.Contains(ref, ".") {
+		return ref
+	}
+	return string(parent.Parent().Append(protoreflect.Name(ref)))
+}
+
+// enumOption returns the protobuf spelling of a configured enum value.
+func enumOption(value protoreflect.Enum) string {
+	if value.Number() == 0 {
+		return ""
+	}
+	if descriptor := value.Descriptor().Values().ByNumber(value.Number()); descriptor != nil {
+		return string(descriptor.Name())
+	}
+	return fmt.Sprint(value.Number())
+}
+
+func hasCLIOptions(opts interface {
+	GetIgnore() bool
+	GetName() string
+	GetUsage() string
+	GetAliases() []string
+}) bool {
+	return opts.GetIgnore() || opts.GetName() != "" || opts.GetUsage() != "" || len(opts.GetAliases()) > 0
+}
+
+func parseCLI(opts *temporalv1.CLICommandOptions) *temporalv1.CLICommandOptions {
+	if hasCLIOptions(opts) {
+		return opts
+	}
+	return nil
+}
+
+func parsePriority(opts *commonpb.Priority) *commonpb.Priority {
+	if opts.GetPriorityKey() != 0 || opts.GetFairnessKey() != "" || opts.GetFairnessWeight() != 0 {
+		return opts
+	}
+	return nil
+}
+
 func parseRetryPolicy(rp *temporalv1.RetryPolicy) *RetryPolicy {
 	if rp == nil {
 		return nil
@@ -675,17 +807,34 @@ func parseXNS(opts *temporalv1.XNSActivityOptions) *XNS {
 		return nil
 	}
 	result := &XNS{
-		HeartbeatInterval:      opts.GetHeartbeatInterval().AsDuration(),
-		HeartbeatTimeout:       opts.GetHeartbeatTimeout().AsDuration(),
-		Name:                   opts.GetName(),
-		RetryPolicy:            parseRetryPolicy(opts.GetRetryPolicy()),
-		ScheduleToCloseTimeout: opts.GetScheduleToCloseTimeout().AsDuration(),
-		ScheduleToStartTimeout: opts.GetScheduleToStartTimeout().AsDuration(),
-		StartToCloseTimeout:    opts.GetStartToCloseTimeout().AsDuration(),
-		TaskQueue:              opts.GetTaskQueue(),
+		ParentClosePolicy:         enumOption(opts.GetParentClosePolicy()),
+		HasHeartbeatInterval:      opts.GetHeartbeatInterval().IsValid(),
+		HasHeartbeatTimeout:       opts.GetHeartbeatTimeout().IsValid(),
+		HasScheduleToCloseTimeout: opts.GetScheduleToCloseTimeout().IsValid(),
+		HasScheduleToStartTimeout: opts.GetScheduleToStartTimeout().IsValid(),
+		HasStartToCloseTimeout:    opts.GetStartToCloseTimeout().IsValid(),
+		HeartbeatInterval:         opts.GetHeartbeatInterval().AsDuration(),
+		HeartbeatTimeout:          opts.GetHeartbeatTimeout().AsDuration(),
+		Name:                      opts.GetName(),
+		RetryPolicy:               parseRetryPolicy(opts.GetRetryPolicy()),
+		ScheduleToCloseTimeout:    opts.GetScheduleToCloseTimeout().AsDuration(),
+		ScheduleToStartTimeout:    opts.GetScheduleToStartTimeout().AsDuration(),
+		StartToCloseTimeout:       opts.GetStartToCloseTimeout().AsDuration(),
+		TaskQueue:                 opts.GetTaskQueue(),
 	}
-	if result.HeartbeatInterval != 0 || result.HeartbeatTimeout != 0 || result.Name != "" || result.RetryPolicy != nil || result.ScheduleToCloseTimeout > 0 || result.ScheduleToStartTimeout > 0 || result.StartToCloseTimeout > 0 || result.TaskQueue != "" {
+	if result.HasHeartbeatInterval || result.HasHeartbeatTimeout || result.Name != "" ||
+		result.ParentClosePolicy != "" || result.RetryPolicy != nil || result.HasScheduleToCloseTimeout ||
+		result.HasScheduleToStartTimeout || result.HasStartToCloseTimeout || result.TaskQueue != "" {
 		return result
 	}
 	return nil
+}
+
+func parseXNSOverride(opts *temporalv1.XNSActivityOptions) *XNS {
+	xns := parseXNS(opts)
+	if opts != nil && xns == nil {
+		// A present override replaces the method's settings even when empty.
+		return &XNS{ExplicitlyEmpty: true}
+	}
+	return xns
 }

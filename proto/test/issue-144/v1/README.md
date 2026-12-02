@@ -16,7 +16,7 @@
 ## Services
 
 <a name="issue_144-v1-issue144service"></a>
-## issue_144.v1.Issue144Service   
+## issue_144.v1.Issue144Service
 
 <a name="issue_144-v1-issue144service-activities"></a>
 ### Activities
@@ -33,7 +33,14 @@
 
 **Output:** [issue_144.v1.Output](#issue_144-v1-output)
 
- 
+
+
+**Defaults:**
+
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>schedule_to_close_timeout</td><td>0 seconds</td></tr>
+</table>
 
 ---
 <a name="issue_144-v1-issue144service-unsetscheduletimeout-activity"></a>
@@ -47,7 +54,7 @@
 
 **Output:** [issue_144.v1.Output](#issue_144-v1-output)
 
-   
+
 
 <a name="issue_144-v1-messages"></a>
 ## Messages
